@@ -21,6 +21,7 @@ OpenResty<sup>&reg;</sup> provides official pre-built packages for the following
     Version         Codename        Supported Architectures
     11.x            Bullseye        amd64, arm64
     12.x            Bookworm        amd64, arm64
+    13.x            Trixie          amd64, arm64
 ```
 
 * [CentOS](#centos)
@@ -50,6 +51,7 @@ OpenResty<sup>&reg;</sup> provides official pre-built packages for the following
     34              x86_64, aarch64
     35              x86_64, aarch64
     36              x86_64, aarch64
+    40              x86_64, aarch64
 ```
 
 * [Amazon Linux](#amazon-linux)
@@ -83,6 +85,7 @@ OpenResty<sup>&reg;</sup> provides official pre-built packages for the following
     Version         Supported Architectures
     8.x             x86_64, aarch64
     9.x             x86_64, aarch64
+    10.x            x86_64, aarch64
 ```
 
 * [Oracle Linux](#oracle-linux)
