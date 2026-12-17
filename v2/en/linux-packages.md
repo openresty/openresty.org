@@ -251,14 +251,22 @@ sudo apt-get -y install --no-install-recommends wget gnupg ca-certificates
 
 Step 2: import our GPG key:
 
-  - For debian <= 11
+Debian 11 and earlier
+
 ```bash
 wget -O - https://openresty.org/package/pubkey.gpg | sudo apt-key add -
 ```
 
-  - For debian >= 12
-```
+Debian 12
+
+```bash
 wget -O - https://openresty.org/package/pubkey.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/openresty.gpg
+```
+
+Debian 13
+
+```bash
+wget -O - https://openresty.org/package/pubkey2.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/openresty.gpg
 ```
 
 Step 3: add the our official APT repository.

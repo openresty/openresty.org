@@ -217,17 +217,26 @@ sudo apt-get -y install --no-install-recommends openresty
 
 ```bash
 sudo apt-get -y install --no-install-recommends wget gnupg ca-certificates
+```
 
 步骤二：导入我们的 GPG 密钥：
 
-  - debian <= 11 的版本
+Debian 11 及更早版本
+
 ```bash
 wget -O - https://openresty.org/package/pubkey.gpg | sudo apt-key add -
 ```
 
-  - debian >= 12 的版本
+Debian 12
+
 ```bash
 wget -O - https://openresty.org/package/pubkey.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/openresty.gpg
+```
+
+Debian 13
+
+```bash
+wget -O - https://openresty.org/package/pubkey2.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/openresty.gpg
 ```
 
 步骤三：添加我们官方 APT 仓库。
@@ -237,7 +246,7 @@ wget -O - https://openresty.org/package/pubkey.gpg | sudo gpg --dearmor -o /etc/
 ```bash
 codename=`grep -Po 'VERSION="[0-9]+ \(\K[^)]+' /etc/os-release`
 
-echo "deb http://openresty.org/package/debian $codename openresty" \
+echo "deb https://openresty.org/package/debian $codename openresty" \
     | sudo tee /etc/apt/sources.list.d/openresty.list
 ```
 
@@ -246,7 +255,7 @@ echo "deb http://openresty.org/package/debian $codename openresty" \
 ```bash
 codename=`grep -Po 'VERSION="[0-9]+ \(\K[^)]+' /etc/os-release`
 
-echo "deb http://openresty.org/package/arm64/debian $codename openresty" \
+echo "deb https://openresty.org/package/arm64/debian $codename openresty" \
     | sudo tee /etc/apt/sources.list.d/openresty.list
 ```
 
